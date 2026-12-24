@@ -94,6 +94,10 @@ journalctl -u tv-toggle -n 50
 - If the TV forgets the Pi, run `tv-toggle pair 192.168.1.100` as the installing user and rerun the installer to refresh the service copies.
 - The systemd unit reads `TV_IP` and `TV_TOKEN` from `/etc/tv-toggle/server.env` and supplies both PEM files via `CREDENTIALS_DIRECTORY`. To start the server manually, use `tv-toggle serve 192.168.1.100` with a random `TV_TOKEN` of at least 32 characters.
 
+## Project policy
+
+TV Toggle is maintained by its author. The repository is available for installation and reference. It does not accept external contributions, pull requests, or support requests.
+
 ## Development
 
 The Go module pins [gtvkeys](https://github.com/gungstarbeiter/gtvkeys) using a replacement because upstream declares the module path `gtvkeys`. Unit tests run without a TV.
