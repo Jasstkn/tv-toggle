@@ -1,0 +1,10 @@
+.DS_Store
+*.pem
+*.key
+*.env
+.env.*
+/tv-toggle
+/tv-toggle-linux-*
+/dist/
+*.shortcut
+!/assets/TV Toggle.shortcut

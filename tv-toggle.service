@@ -1,0 +1,19 @@
+[Unit]
+Description=TV Toggle for Google TV
+After=network.target
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/tv-toggle/server.env
+LoadCredential=cert.pem:/etc/tv-toggle/cert.pem
+LoadCredential=key.pem:/etc/tv-toggle/key.pem
+ExecStart=/usr/local/bin/tv-toggle serve ${TV_IP}
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
