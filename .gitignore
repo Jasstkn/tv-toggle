@@ -8,3 +8,6 @@
 /dist/
 *.shortcut
 !/assets/TV Toggle.shortcut
+
+/build/
+!/.env.example
