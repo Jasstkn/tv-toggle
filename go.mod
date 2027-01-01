@@ -1,6 +1,6 @@
 module tv-toggle
 
-go 1.26.0
+go 1.27.5
 
 require gtvkeys v0.0.0
 
