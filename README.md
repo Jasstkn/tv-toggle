@@ -102,8 +102,41 @@ TV Toggle is maintained by its author. The repository is available for installat
 
 The Go module pins [gtvkeys](https://github.com/gungstarbeiter/gtvkeys) using a replacement because upstream declares the module path `gtvkeys`. Unit tests run without a TV.
 
+Install the development tools with Go and put the Go binary directory on your PATH.
+
 ```sh
-go test -race ./...
-go vet ./...
-CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -o tv-toggle-linux-arm64 .
+go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+go install github.com/umputun/spot/cmd/spot@v1.22.0
 ```
+
+Copy `.env.example` to `.env` if you do not already have one. Use plain
+`KEY=value` entries. The example builds for Linux ARM64. Omit both target
+settings for a native build. For a paired local machine, set `TV_IP` and
+`TV_TOKEN` to use `make run`.
+
+```sh
+make check  # Check formatting, lint, run race tests and scan the target for vulnerabilities
+make build  # Write build/<os>-<arch>/tv-toggle
+```
+
+Use `make fmt` to format Go files. To build for an x86-64 Linux host, run
+`make build TARGET_OS=linux TARGET_ARCH=amd64`.
+
+### Copy a build to an existing installation
+
+Use the installer above for first-time pairing. For updates, set `PI_HOST`
+and `PI_USER` in `.env` and select the same target used for the build.
+Spot uses the SSH agent and checks the host key against `~/.ssh/known_hosts`.
+The remote account needs a home under `/home` and non-interactive sudo for
+the replacement in `/usr/local/bin`.
+
+```sh
+make plan    # Preview locally without contacting the host
+make deploy  # Copy the existing Linux ARM64 or AMD64 binary
+```
+
+The upload checks the host architecture, skips identical files and replaces
+the executable atomically. Pairing files and server settings stay in place.
+Run `sudo systemctl restart tv-toggle` on the host when ready to activate
+the new binary.
