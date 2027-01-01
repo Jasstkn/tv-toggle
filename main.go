@@ -55,17 +55,17 @@ func handler(token string, send func(string) error) http.Handler {
 	for _, action := range []string{"on", "off", "toggle"} {
 		mux.HandleFunc("POST /tv/"+action, func(w http.ResponseWriter, r *http.Request) {
 			if token == "" || subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+token)) != 1 {
-				http.Error(w, "unauthorized", 401)
+				http.Error(w, "unauthorized", http.StatusUnauthorized)
 				return
 			}
 			if !busy.TryLock() {
-				http.Error(w, "TV busy", 409)
+				http.Error(w, "TV busy", http.StatusConflict)
 				return
 			}
 			defer busy.Unlock()
 			if err := send(action); err != nil {
 				log.Printf("TV %s: %v", action, err)
-				http.Error(w, "TV command failed", 502)
+				http.Error(w, "TV command failed", http.StatusBadGateway)
 				return
 			}
 			w.WriteHeader(http.StatusNoContent)
