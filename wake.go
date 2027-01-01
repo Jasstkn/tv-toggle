@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/tls"
 	"fmt"
+	"log"
 	"net"
 	"os"
 	"path/filepath"
@@ -25,7 +26,7 @@ func (r remote) reachable() error {
 	if err != nil {
 		return err
 	}
-	c.Close()
+	closeConn(c)
 	return nil
 }
 
@@ -54,10 +55,16 @@ func (r remote) wake() error {
 	if err != nil {
 		return err
 	}
-	defer c.Close()
+	defer closeConn(c)
 	if _, err = c.Write(packet); err != nil {
 		return err
 	}
 	time.Sleep(4 * time.Second)
 	return r.reachable()
+}
+
+func closeConn(c net.Conn) {
+	if err := c.Close(); err != nil {
+		log.Printf("close TV connection: %v", err)
+	}
 }
